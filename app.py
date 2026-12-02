@@ -1,7 +1,17 @@
-# CloudNotes - API de notes (version de DÉPART, volontairement vulnérable)
+# CloudNotes - version CORRIGÉE de référence
+#  - requête paramétrée (TP 2), debug désactivé (TP 2)
+#  - en-têtes de sécurité HTTP (TP 4)
+#  - journalisation des requêtes suspectes (TP 8)
+import logging
 import sqlite3
+from urllib.parse import quote
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
+
+logging.basicConfig(level=logging.INFO)
+log = logging.getLogger("cloudnotes")
+# Journal d'accès de Werkzeug remplacé par le nôtre (format stable, sans codes couleur)
+logging.getLogger("werkzeug").setLevel(logging.WARNING)
 
 app = Flask(__name__)
 
@@ -17,14 +27,33 @@ def get_db():
     return db
 
 
+@app.after_request
+def security_headers(resp):
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Content-Security-Policy"] = "default-src 'none'"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.after_request
+def access_log(resp):
+    # Une ligne par requête, lue par le SIEM (TP 8) : IP, méthode, chemin encodé, code HTTP
+    log.info('acces %s "%s %s" %s', request.remote_addr, request.method,
+             quote(request.path, safe="/"), resp.status_code)
+    return resp
+
+
 @app.route("/notes/<nid>")
 def get_note(nid):
+    if not nid.isdigit():
+        # Trace sans donnée sensible : l'identifiant reçu (tronqué) et l'IP source
+        log.warning("requete suspecte : id=%r depuis %s", nid[:100], request.remote_addr)
+        return jsonify({"erreur": "identifiant invalide"}), 400
     db = get_db()
-    # DEFAUT : requête construite par concaténation -> injection SQL (TP 2)
     rows = db.execute("SELECT * FROM notes WHERE id = ?", (nid,)).fetchall()
     return jsonify([dict(r) for r in rows])
 
 
 if __name__ == "__main__":
-    # DEFAUT : mode debug actif en production (TP 2)
     app.run(host="0.0.0.0", port=5000)  # nosemgrep: python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host
