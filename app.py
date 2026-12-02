@@ -21,10 +21,10 @@ def get_db():
 def get_note(nid):
     db = get_db()
     # DEFAUT : requête construite par concaténation -> injection SQL (TP 2)
-    rows = db.execute("SELECT * FROM notes WHERE id = " + nid).fetchall()
+    rows = db.execute("SELECT * FROM notes WHERE id = ?", (nid,)).fetchall()
     return jsonify([dict(r) for r in rows])
 
 
 if __name__ == "__main__":
     # DEFAUT : mode debug actif en production (TP 2)
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000)
