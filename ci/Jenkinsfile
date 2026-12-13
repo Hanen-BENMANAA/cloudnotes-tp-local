@@ -13,7 +13,7 @@ pipeline {
   triggers { pollSCM('H/2 * * * *') }
 
   environment {
-    CTR      = 'jenkins'               // nom du conteneur Jenkins (pour --volumes-from)
+    CTR      = 'jenkins-devsecops'               // nom du conteneur Jenkins (pour --volumes-from)
     REG_PUSH = 'localhost:5001'        // registre vu par le moteur Docker
     REG_INT  = 'kind-registry:5000'    // même registre vu depuis le réseau kind
     APP      = 'cloudnotes'

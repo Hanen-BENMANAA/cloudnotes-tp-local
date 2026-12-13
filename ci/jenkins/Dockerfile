@@ -3,7 +3,7 @@
 # Les scanners (gitleaks, Semgrep, Checkov, Trivy) tournent dans leurs images officielles,
 # lancées par le pipeline avec « docker run --volumes-from jenkins ».
 FROM jenkins/jenkins:lts-jdk21
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 
 USER root
 RUN apt-get update \

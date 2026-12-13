@@ -45,8 +45,8 @@ spec:
         key:
           data: |
             -----BEGIN PUBLIC KEY-----
-            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy2ubEPt4ofZvyaJqO4AswU3tNvpr
-            VY7CynGNx+Z8WoulWM0rtClCsftmRVDRKA0LP5jjtoKR+uM5KzBxUlYfdw==
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0nzPq1kFVtVjwZ2EAuvFJAiGMk70
+            FCcWYLyOn3XoEDV1mN/S2it9zksD8VJ9lroXALqbSeeUokJDtadPjvJqlg==
             -----END PUBLIC KEY-----
         ctlog:
           url: https://rekor.sigstore.dev
