@@ -42,3 +42,11 @@ Décompresser dans le dossier personnel puis travailler **toujours** depuis `~/c
 | `ci/Jenkinsfile` | Pipeline (à copier à la racine du dépôt) : 10 étapes dont une approbation humaine | 9 |
 
 Dépôt Git : GitHub (dépôt privé créé au TP 0 avec `gh repo create`). Serveur CI/CD : Jenkins.
+
+## Test C — Vérification du contrôle de signature
+
+Un commit contenant [skip-sign] permet de tester le comportement du pipeline
+lorsque l'étape de signature Cosign est ignorée.
+L'image publiée doit ensuite être refusée par la politique Kyverno
+lors de son admission dans le namespace staging.
+Le déploiement en production ne doit pas être atteint.
